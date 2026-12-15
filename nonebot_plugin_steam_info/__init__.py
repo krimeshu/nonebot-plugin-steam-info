@@ -444,6 +444,11 @@ async def check_handle(
 
     steam_ids = bind_data.get_all(parent_id)
 
+    if not steam_ids:
+        await check.finish(
+            "当前群聊或会话暂无绑定的 Steam 帐号，请先使用 steambind [Steam ID 或 Steam好友代码] 绑定"
+        )
+
     steam_info = await get_steam_users_info(
         steam_ids, config.steam_api_key, config.proxy
     )
